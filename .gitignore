@@ -10,8 +10,10 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .pytest_cache/
+.ruff_cache/
 .env
 venv/
+.venv/
 
 # İşletim sistemi kalıntıları
 .DS_Store

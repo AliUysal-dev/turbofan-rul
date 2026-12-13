@@ -1,5 +1,4 @@
 import numpy as np
-import pytest
 
 from src.metrics import compute_phm_score
 

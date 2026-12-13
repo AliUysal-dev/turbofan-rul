@@ -1,5 +1,7 @@
 # Turbofan Engine Remaining Useful Life (RUL) Prediction API
 
+[![CI](https://github.com/AliUysal-dev/turbofan-rul/actions/workflows/ci.yml/badge.svg)](https://github.com/AliUysal-dev/turbofan-rul/actions/workflows/ci.yml)
+
 NASA C-MAPSS FD001 telemetri verileriyle eğitilmiş, endüstriyel standartlarda uçtan uca makine öğrenmesi ve kestirimci bakım servisidir. Servis; çok değişkenli sensör zaman serisi verilerinden kayan pencere özellikleri türetir, motorun kalan faydalı ömrünü (Remaining Useful Life) tahmin eder ve kural tabanlı karar destek protokolüyle bakım aksiyonu önerir.
 
 ---
@@ -150,19 +152,24 @@ MLflow takip sisteminde kayıtlı doğrulanabilir deney sonuçları:
 
 
 
-### 2. Docker ile Çalıştırma
+### 2. Docker ve Docker Compose ile Çalıştırma
+
+Proje, daha küçük imaj boyutu ve güvenlik için çok aşamalı (**multi-stage**) ve `root` olmayan kullanıcıyla (`appuser`) çalışan bir `Dockerfile` ile sağlık kontrolü (`healthcheck`) tanımlı `docker-compose.yml` içerir.
 
 ```bash
 # Repoyu klonlayın
 git clone https://github.com/AliUysal-dev/turbofan-rul.git
 cd turbofan-rul
 
-# İmajı derleyin
+# Docker Compose ile derleyip başlatın (önerilen)
+docker compose up --build -d
+
+# Sağlık durumunu kontrol edin
+docker compose ps
+
+# Alternatif olarak tek komutla Docker build & run
 docker build -t turbofan-rul:latest .
-
-# Konteyneri başlatın
 docker run -p 8000:8000 turbofan-rul:latest
-
 ```
 
 Arayüze http://localhost:8000/docs adresinden erişebilirsiniz.
@@ -195,7 +202,12 @@ python -m pytest tests/ -v
 
 ```text
 turbofan-rul/
-├── Dockerfile                  # Konteyner derleme talimatı
+├── .github/
+│   └── workflows/
+│       └── ci.yml              # Otomatik Ruff + Pytest + Docker Build CI iş akışı
+├── Dockerfile                  # Multi-stage, non-root konteyner derleme talimatı
+├── docker-compose.yml          # Healthcheck tanımlı Docker Compose yapılandırması
+├── pyproject.toml              # Ruff ve Pytest yapılandırması
 ├── requirements.txt            # Python kütüphane bağımlılıkları
 ├── README.md                   # Proje teknik dokümantasyonu
 ├── LICENSE                     # MIT Lisansı

@@ -1,21 +1,22 @@
 from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any
+
+import mlflow.xgboost
 import numpy as np
 import pandas as pd
-import mlflow.xgboost
 from fastapi import FastAPI, HTTPException, status
 from fastapi.responses import RedirectResponse
 
-from src.utils.logger import get_logger
 from src.api.schemas import PredictionRequest, PredictionResponse
-from src.features import generate_time_series_features, INFORMATIVE_SENSORS
+from src.features import INFORMATIVE_SENSORS, generate_time_series_features
+from src.utils.logger import get_logger
 
 # Ö-11: Merkezi loglama entegrasyonu[cite: 1, 2]
 logger = get_logger("turbofan_api")
 
 # Global model önbelleği
-model_cache: Dict[str, Any] = {}
+model_cache: dict[str, Any] = {}
 
 # K-01 & Ö-06: Sabit üretim modeli yolu[cite: 1, 2]
 BASE_DIR = Path(__file__).resolve().parents[2]

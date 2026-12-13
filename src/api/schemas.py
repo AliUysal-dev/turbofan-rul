@@ -1,4 +1,5 @@
-from typing import Dict, List, Literal
+from typing import Literal
+
 from pydantic import BaseModel, Field, field_validator
 
 # Modelin zorunlu kıldığı 14 bilgilendirici sensör listesi
@@ -15,14 +16,14 @@ class CycleTelemetry(BaseModel):
     setting_1: float = Field(0.0, description="Operasyonel ayar 1.")
     setting_2: float = Field(0.0, description="Operasyonel ayar 2.")
     setting_3: float = Field(100.0, description="Operasyonel ayar 3.")
-    sensors: Dict[str, float] = Field(
+    sensors: dict[str, float] = Field(
         ...,
         description="Sensör telemetri sözlüğü (14 zorunlu sensörü içermelidir)."
     )
 
     @field_validator("sensors")
     @classmethod
-    def validate_sensors(cls, v: Dict[str, float]) -> Dict[str, float]:
+    def validate_sensors(cls, v: dict[str, float]) -> dict[str, float]:
         """Ö-04 çözümü: 14 zorunlu sensörün varlığını doğrular, eksikleri raporlar."""
         missing = REQUIRED_SENSORS - set(v.keys())
         if missing:
@@ -34,7 +35,7 @@ class CycleTelemetry(BaseModel):
 class PredictionRequest(BaseModel):
     """RUL kestirimi için API'ye iletilen telemetri serisi."""
     unit_number: int = Field(..., ge=1, description="Motor seri/ünite kimlik numarası.")
-    history: List[CycleTelemetry] = Field(
+    history: list[CycleTelemetry] = Field(
         ...,
         min_length=20,
         description="Ö-03 çözümü: Kayan pencere (rolling) hesaplamaları için en az 20 döngü geçmişi zorunludur."

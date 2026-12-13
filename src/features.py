@@ -1,21 +1,21 @@
-from typing import List, Optional
+
 import pandas as pd
 
 # Modelin kullandığı 14 bilgilendirici sensör
-INFORMATIVE_SENSORS: List[str] = [
+INFORMATIVE_SENSORS: list[str] = [
     "sensor_2", "sensor_3", "sensor_4", "sensor_7", "sensor_8",
     "sensor_9", "sensor_11", "sensor_12", "sensor_13", "sensor_14",
     "sensor_15", "sensor_17", "sensor_20", "sensor_21"
 ]
 
 # Özellik türetimine dahil edilen 2 operasyonel ayar
-INFORMATIVE_SETTINGS: List[str] = ["setting_1", "setting_2"]
+INFORMATIVE_SETTINGS: list[str] = ["setting_1", "setting_2"]
 
 
 def generate_time_series_features(
     df: pd.DataFrame,
-    sensors: Optional[List[str]] = None,
-    settings: Optional[List[str]] = None
+    sensors: list[str] | None = None,
+    settings: list[str] | None = None
 ) -> pd.DataFrame:
     """
     Zaman serisi telemetri verilerinden kayan pencere (rolling) ve 

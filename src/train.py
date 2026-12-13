@@ -3,22 +3,23 @@ src/train.py
 Uçtan uca model eğitim, değerlendirme ve MLflow kayıt boru hattı.
 """
 import os
+
 os.environ["MLFLOW_ALLOW_FILE_STORE"] = "true"
 
-from typing import Tuple
-import pandas as pd
-from sklearn.model_selection import train_test_split
-import xgboost as xgb
+
 import mlflow
 import mlflow.xgboost
+import pandas as pd
+import xgboost as xgb
+from sklearn.model_selection import train_test_split
 
-from config import PathConfig, FeatureConfig, ModelConfig
+from config import FeatureConfig, ModelConfig, PathConfig
 from features import (
-    load_raw_data,
+    INFORMATIVE_SENSORS,
     add_piecewise_rul,
     generate_time_series_features,
     get_feature_columns,
-    INFORMATIVE_SENSORS,
+    load_raw_data,
 )
 from metrics import calculate_metrics
 from utils.logger import get_logger
@@ -34,7 +35,7 @@ class TurbofanTrainingPipeline:
         self.feature_cfg = FeatureConfig()
         self.model_cfg = ModelConfig()
 
-    def load_datasets(self) -> Tuple[pd.DataFrame, pd.DataFrame, pd.Series]:
+    def load_datasets(self) -> tuple[pd.DataFrame, pd.DataFrame, pd.Series]:
         """Ham eğitim, test ve yer gerçeği (ground truth) RUL verilerini yükler."""
         logger.info("Veri kümeleri diskten okunuyor: %s", self.paths.DATA_RAW_DIR)
         train_df = load_raw_data(self.paths.DATA_RAW_DIR / "train_FD001.txt")
